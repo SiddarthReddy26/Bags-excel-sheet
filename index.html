@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Seed Bag Entry System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Farmer Seed Bag Record</h1>
+
+    <div class="top-seed">
+        <label for="topSeedType">Seed Type (this will be the Excel file name):</label>
+        <input type="text" id="topSeedType" placeholder="e.g., Rice, Wheat" oninput="updateSeedType()">
+    </div>
+
+    <h2 id="seedTypeDisplay">Seed Type: <em>Not set</em></h2>
+
+    <div class="form">
+        <input type="text" id="farmerName" placeholder="Farmer Name">
+        <input type="number" id="bags" placeholder="Number of Bags" min="1">
+        <button onclick="addEntry()">Add Entry</button>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Farmer Name</th>
+                <th>Bags Taken</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+    </table>
+
+    <div class="total-row">
+        <strong>Total Bags:</strong> <span id="totalBags">0</span>
+    </div>
+
+    <button class="download" onclick="downloadExcel()">Download Excel (will be named after seed type)</button>
+</div>
+
+<script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
